@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.DS_Store
+
+# Large files
+素材/展示PPT.pptx
+*.pptx
+*.docx
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Vite
+frontend/dist/
