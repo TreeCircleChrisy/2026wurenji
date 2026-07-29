@@ -7,3 +7,5 @@ opencv-python>=4.8
 ultralytics>=8.0
 pygame-ce>=2.5
 PyQt5>=5.15
+python-multipart>=0.0.9
+setuptools>=68.0

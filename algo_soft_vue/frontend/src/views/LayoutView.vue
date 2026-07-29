@@ -39,58 +39,22 @@
 
       <!-- ---------- 左下达1：目标面板 ---------- -->
       <section class="panel targets-panel">
-        <div class="panel-header">目标列表</div>
-        <div class="placeholder-content">
-          <p v-if="store.aliveTargets.length === 0" class="empty-hint">暂无目标</p>
-          <div
-            v-for="t in store.aliveTargets.slice(0, 5)"
-            :key="t.id"
-            class="target-row"
-          >
-            <span :class="`badge badge-${t.dangerLevel.toLowerCase()}`">{{ t.dangerLevel }}</span>
-            <span>{{ t.id }}</span>
-            <span>{{ (t.confidence * 100).toFixed(0) }}%</span>
-            <span>{{ t.category }}</span>
-          </div>
-        </div>
+        <TargetPanels />
       </section>
 
       <!-- ---------- 左下达2：无人机状态卡片 ×8 ---------- -->
       <section class="panel drones-panel">
-        <div class="panel-header">无人机状态</div>
-        <div class="drone-cards-grid">
-          <div
-            v-for="drone in store.drones"
-            :key="drone.id"
-            :class="['drone-mini-card', drone.type, drone.status === '坠毁' ? 'crashed' : '']"
-          >
-            <div class="drone-id">{{ drone.type === 'mother' ? '母' : '子' }}{{ drone.id }}</div>
-            <div class="drone-speed">{{ drone.speed }}m/s</div>
-            <div class="drone-status">{{ drone.status }}</div>
-          </div>
-          <div v-if="store.drones.length === 0" class="empty-hint" style="grid-column:1/-1">等待数据…</div>
-        </div>
+        <DroneCards />
       </section>
 
       <!-- ---------- 右下1：统计图表 ---------- -->
       <section class="panel charts-panel">
-        <div class="panel-header">统计图表</div>
-        <div class="placeholder-content">
-          <p class="empty-hint">ECharts 组件将在后续集成</p>
-        </div>
+        <StatsCharts />
       </section>
 
       <!-- ---------- 右下2：系统日志 ---------- -->
       <section class="panel log-panel">
-        <div class="panel-header">系统日志</div>
-        <div class="log-list">
-          <p
-            v-for="(log, i) in store.logs.slice(-30)"
-            :key="i"
-            class="log-line"
-          >{{ log }}</p>
-          <p v-if="store.logs.length === 0" class="empty-hint">暂无日志</p>
-        </div>
+        <LogPanel />
       </section>
     </main>
   </div>
@@ -102,6 +66,10 @@ import { useSituationStore } from '@/stores/situation'
 import { useWebSocket } from '@/composables/useWebSocket'
 import SarCanvas from '@/components/SarCanvas.vue'
 import ReconGridStandin from '@/components/ReconGridStandin.vue'
+import TargetPanels from '@/components/TargetPanels.vue'
+import DroneCards from '@/components/DroneCards.vue'
+import StatsCharts from '@/components/StatsCharts.vue'
+import LogPanel from '@/components/LogPanel.vue'
 
 const store = useSituationStore()
 
@@ -227,66 +195,6 @@ function togglePanel(key: string) {
   padding: 12px;
   color: #5a7a9a;
   font-size: 12px;
-}
-
-/* ---- 目标行 ---- */
-.target-row {
-  display: flex;
-  gap: 12px;
-  padding: 4px 0;
-  font-size: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.badge {
-  padding: 0 6px;
-  border-radius: 2px;
-  font-size: 10px;
-  font-weight: 600;
-}
-.badge-high    { background: rgba(255, 50, 50, 0.3);   color: #ff4d4d; }
-.badge-medium  { background: rgba(255, 165, 0, 0.3);   color: #ffa500; }
-.badge-low     { background: rgba(255, 255, 0, 0.3);   color: #ff0;     }
-
-/* ---- 无人机卡片网格 ---- */
-.drone-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 1fr 1fr;
-  gap: 4px;
-  padding: 6px;
-}
-
-.drone-mini-card {
-  padding: 6px 8px;
-  border-radius: 3px;
-  font-size: 11px;
-  border: 1px solid transparent;
-}
-.drone-mini-card.mother  { border-color: rgba(255, 215, 0, 0.5);  background: rgba(255, 215, 0, 0.06); }
-.drone-mini-card.child   { border-color: rgba(30, 144, 255, 0.5); background: rgba(30, 144, 255, 0.06); }
-.drone-mini-card.crashed { opacity: 0.4; text-decoration: line-through; }
-
-.drone-id     { color: #fff; font-weight: 600; }
-.drone-speed  { color: #89c2f0; margin: 2px 0; }
-.drone-status { color: #5a7a9a; }
-
-/* ---- 日志列表 ---- */
-.log-list {
-  padding: 6px 8px;
-  overflow-y: auto;
-  max-height: 100%;
-  font-size: 11px;
-  font-family: 'Consolas', monospace;
-  color: #5a7a9a;
-}
-
-.log-line {
-  padding: 1px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .empty-hint {

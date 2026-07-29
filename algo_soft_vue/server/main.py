@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from engine import DataAggregator
 from ws_handler import WSHandler
+from api import router as api_router
 
 
 # ---- 全局单例 ----
@@ -52,6 +53,8 @@ app.add_middleware(
 
 
 # ---- REST 接口 ----
+app.include_router(api_router)
+
 @app.get("/")
 async def root():
     return {"service": "SituationalAwarenessBackend", "status": "running"}
